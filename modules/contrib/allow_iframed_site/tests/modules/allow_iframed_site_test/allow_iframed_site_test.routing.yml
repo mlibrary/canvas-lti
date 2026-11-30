@@ -1,0 +1,23 @@
+allow_iframed_site_test.page:
+  path: '/allow-iframed-site-test/{name}'
+  defaults:
+    _controller: '\Drupal\allow_iframed_site_test\Controller\TestController::page'
+    _title: 'Test page'
+  requirements:
+    # Test page, open to everyone.
+    _access: 'TRUE'
+    name: '[a-z]+'
+
+# An administrative route outside of /admin, like content edit forms that use
+# the administration theme.
+allow_iframed_site_test.admin_route:
+  path: '/allow-iframed-site-test-admin'
+  defaults:
+    _controller: '\Drupal\allow_iframed_site_test\Controller\TestController::page'
+    _title: 'Administrative test page'
+    name: 'admin'
+  requirements:
+    # Test page, open to everyone.
+    _access: 'TRUE'
+  options:
+    _admin_route: TRUE

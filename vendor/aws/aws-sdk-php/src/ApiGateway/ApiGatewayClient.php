@@ -36,7 +36,7 @@ use Psr\Http\Message\RequestInterface;
  * @phpstan-method \Aws\Result createAuthorizer(array{
  *     restApiId?: string,
  *     name?: string,
- *     type?: 'COGNITO_USER_POOLS'|'REQUEST'|'TOKEN',
+ *     type?: 'COGNITO_USER_POOLS'|'JWT'|'REQUEST'|'TOKEN',
  *     providerARNs?: list<string>,
  *     authType?: string,
  *     authorizerUri?: string,
@@ -44,13 +44,14 @@ use Psr\Http\Message\RequestInterface;
  *     identitySource?: string,
  *     identityValidationExpression?: string,
  *     authorizerResultTtlInSeconds?: int,
+ *     jwtConfiguration?: array{issuers?: list<array>, defaultAlgorithms?: list<'ES256'|'ES384'|'ES512'|'RS256'|'RS384'|'RS512'>, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createAuthorizerAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise createAuthorizerAsync(array{
  *     restApiId?: string,
  *     name?: string,
- *     type?: 'COGNITO_USER_POOLS'|'REQUEST'|'TOKEN',
+ *     type?: 'COGNITO_USER_POOLS'|'JWT'|'REQUEST'|'TOKEN',
  *     providerARNs?: list<string>,
  *     authType?: string,
  *     authorizerUri?: string,
@@ -58,6 +59,7 @@ use Psr\Http\Message\RequestInterface;
  *     identitySource?: string,
  *     identityValidationExpression?: string,
  *     authorizerResultTtlInSeconds?: int,
+ *     jwtConfiguration?: array{issuers?: list<array>, defaultAlgorithms?: list<'ES256'|'ES384'|'ES512'|'RS256'|'RS384'|'RS512'>, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result createBasePathMapping(array $args = [])
@@ -139,7 +141,7 @@ use Psr\Http\Message\RequestInterface;
  *         ...,
  *     },
  *     tags?: array<string, string>,
- *     securityPolicy?: 'SecurityPolicy_TLS12_2018_EDGE'|'SecurityPolicy_TLS12_PFS_2025_EDGE'|'SecurityPolicy_TLS13_1_2_2021_06'|'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PQ_2025_09'|'SecurityPolicy_TLS13_1_3_2025_09'|'SecurityPolicy_TLS13_1_3_FIPS_2025_09'|'SecurityPolicy_TLS13_2025_EDGE'|'TLS_1_0'|'TLS_1_2',
+ *     securityPolicy?: 'SecurityPolicy_TLS12_2018_EDGE'|'SecurityPolicy_TLS12_PFS_2025_EDGE'|'SecurityPolicy_TLS13_1_2_2021_06'|'SecurityPolicy_TLS13_1_2_Ext2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_Ext2_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PQ_2025_09'|'SecurityPolicy_TLS13_1_3_2025_09'|'SecurityPolicy_TLS13_1_3_FIPS_2025_09'|'SecurityPolicy_TLS13_2025_EDGE'|'TLS_1_0'|'TLS_1_2',
  *     endpointAccessMode?: 'BASIC'|'STRICT',
  *     mutualTlsAuthentication?: array{truststoreUri?: string, truststoreVersion?: string, ...},
  *     ownershipVerificationCertificateArn?: string,
@@ -164,7 +166,7 @@ use Psr\Http\Message\RequestInterface;
  *         ...,
  *     },
  *     tags?: array<string, string>,
- *     securityPolicy?: 'SecurityPolicy_TLS12_2018_EDGE'|'SecurityPolicy_TLS12_PFS_2025_EDGE'|'SecurityPolicy_TLS13_1_2_2021_06'|'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PQ_2025_09'|'SecurityPolicy_TLS13_1_3_2025_09'|'SecurityPolicy_TLS13_1_3_FIPS_2025_09'|'SecurityPolicy_TLS13_2025_EDGE'|'TLS_1_0'|'TLS_1_2',
+ *     securityPolicy?: 'SecurityPolicy_TLS12_2018_EDGE'|'SecurityPolicy_TLS12_PFS_2025_EDGE'|'SecurityPolicy_TLS13_1_2_2021_06'|'SecurityPolicy_TLS13_1_2_Ext2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_Ext2_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PQ_2025_09'|'SecurityPolicy_TLS13_1_3_2025_09'|'SecurityPolicy_TLS13_1_3_FIPS_2025_09'|'SecurityPolicy_TLS13_2025_EDGE'|'TLS_1_0'|'TLS_1_2',
  *     endpointAccessMode?: 'BASIC'|'STRICT',
  *     mutualTlsAuthentication?: array{truststoreUri?: string, truststoreVersion?: string, ...},
  *     ownershipVerificationCertificateArn?: string,
@@ -218,7 +220,7 @@ use Psr\Http\Message\RequestInterface;
  *     policy?: string,
  *     tags?: array<string, string>,
  *     disableExecuteApiEndpoint?: bool,
- *     securityPolicy?: 'SecurityPolicy_TLS12_2018_EDGE'|'SecurityPolicy_TLS12_PFS_2025_EDGE'|'SecurityPolicy_TLS13_1_2_2021_06'|'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PQ_2025_09'|'SecurityPolicy_TLS13_1_3_2025_09'|'SecurityPolicy_TLS13_1_3_FIPS_2025_09'|'SecurityPolicy_TLS13_2025_EDGE'|'TLS_1_0'|'TLS_1_2',
+ *     securityPolicy?: 'SecurityPolicy_TLS12_2018_EDGE'|'SecurityPolicy_TLS12_PFS_2025_EDGE'|'SecurityPolicy_TLS13_1_2_2021_06'|'SecurityPolicy_TLS13_1_2_Ext2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_Ext2_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PQ_2025_09'|'SecurityPolicy_TLS13_1_3_2025_09'|'SecurityPolicy_TLS13_1_3_FIPS_2025_09'|'SecurityPolicy_TLS13_2025_EDGE'|'TLS_1_0'|'TLS_1_2',
  *     endpointAccessMode?: 'BASIC'|'STRICT',
  *     ...,
  * } $args = [])
@@ -240,7 +242,7 @@ use Psr\Http\Message\RequestInterface;
  *     policy?: string,
  *     tags?: array<string, string>,
  *     disableExecuteApiEndpoint?: bool,
- *     securityPolicy?: 'SecurityPolicy_TLS12_2018_EDGE'|'SecurityPolicy_TLS12_PFS_2025_EDGE'|'SecurityPolicy_TLS13_1_2_2021_06'|'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PQ_2025_09'|'SecurityPolicy_TLS13_1_3_2025_09'|'SecurityPolicy_TLS13_1_3_FIPS_2025_09'|'SecurityPolicy_TLS13_2025_EDGE'|'TLS_1_0'|'TLS_1_2',
+ *     securityPolicy?: 'SecurityPolicy_TLS12_2018_EDGE'|'SecurityPolicy_TLS12_PFS_2025_EDGE'|'SecurityPolicy_TLS13_1_2_2021_06'|'SecurityPolicy_TLS13_1_2_Ext2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_Ext2_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'|'SecurityPolicy_TLS13_1_2_PQ_2025_09'|'SecurityPolicy_TLS13_1_3_2025_09'|'SecurityPolicy_TLS13_1_3_FIPS_2025_09'|'SecurityPolicy_TLS13_2025_EDGE'|'TLS_1_0'|'TLS_1_2',
  *     endpointAccessMode?: 'BASIC'|'STRICT',
  *     ...,
  * } $args = [])

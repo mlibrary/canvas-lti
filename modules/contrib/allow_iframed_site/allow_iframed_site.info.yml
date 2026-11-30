@@ -1,11 +1,11 @@
 name: Allow site to be iframed
-description: Allows certain paths to be embedded in iframes. Watch out for clickjacking!
+description: Allows certain paths to be embedded in iframes.
 type: module
 package: Security
 configure: allow_iframed_site.settings
 core_version_requirement: ^10.2 || ^11
 
-# Information added by Drupal.org packaging script on 2025-07-28
-version: '3.0.4'
+# Information added by Drupal.org packaging script on 2026-11-09
+version: '3.1.0'
 project: 'allow_iframed_site'
-datestamp: 1753718075
+datestamp: 1794239623

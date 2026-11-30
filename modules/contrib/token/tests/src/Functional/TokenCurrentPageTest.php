@@ -5,12 +5,16 @@ namespace Drupal\Tests\token\Functional;
 use Drupal\block\Entity\Block;
 use Drupal\Core\Url;
 use Drupal\Tests\taxonomy\Traits\TaxonomyTestTrait;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Test the [current-page:*] tokens.
  *
  * @group token
  */
+#[Group('token')]
+#[RunTestsInSeparateProcesses]
 class TokenCurrentPageTest extends TokenTestBase {
 
   use TaxonomyTestTrait;
@@ -158,7 +162,7 @@ class TokenCurrentPageTest extends TokenTestBase {
         $node1->set('title', $test['node1_new_title'])->save();
         $this->drupalGet('node/1');
         $assert_session->elementContains('css', '#block-token-url-test-block', $test['node1_new_expected']);
-        // Change to to original title.
+        // Change to original title.
         $node1->set('title', 'Node the First')->save();
       }
     }

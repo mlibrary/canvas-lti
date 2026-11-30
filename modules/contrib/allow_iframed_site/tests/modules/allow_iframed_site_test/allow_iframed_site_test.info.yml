@@ -1,0 +1,11 @@
+name: 'Allow iFramed Site test'
+description: 'Provides test pages and an optional Content-Security-Policy header.'
+type: module
+package: Testing
+dependencies:
+  - allow_iframed_site:allow_iframed_site
+
+# Information added by Drupal.org packaging script on 2026-11-09
+version: '3.1.0'
+project: 'allow_iframed_site'
+datestamp: 1794239623

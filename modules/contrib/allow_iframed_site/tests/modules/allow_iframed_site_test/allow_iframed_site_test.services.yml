@@ -1,0 +1,6 @@
+services:
+  allow_iframed_site_test.csp_subscriber:
+    class: Drupal\allow_iframed_site_test\EventSubscriber\CspSubscriber
+    arguments: ['@state']
+    tags:
+      - { name: event_subscriber }

@@ -33,7 +33,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         '38a4a83ee9437fa4c0c7a481bbf0d2a0' => __DIR__ . '/../..' . '/core/includes/guzzle_file_cookie_jar_shim.php',
         '23c18046f52bef3eea034657bafda50f' => __DIR__ . '/..' . '/symfony/polyfill-php81/bootstrap.php',
         '9b38cf48e83f5d8f60375221cd213eee' => __DIR__ . '/..' . '/phpstan/phpstan/bootstrap.php',
-        'decc78cc4436b1292c6c0d151b19445c' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/bootstrap.php',
         '2203a247e6fda86070a5e4e07aed533a' => __DIR__ . '/..' . '/symfony/clock/Resources/now.php',
         'a1105708a18b76903365ca1c4aa61b02' => __DIR__ . '/..' . '/symfony/translation/Resources/functions.php',
         'b067bc7112e384b61c701452d53a14a8' => __DIR__ . '/..' . '/mtdowling/jmespath.php/src/JmesPath.php',
@@ -46,7 +45,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
     public static $prefixLengthsPsr4 = array (
         'p' =>
         array (
-            'phpseclib3\\' => 11,
             'phpowermove\\docblock\\' => 21,
             'phootwork\\lang\\' => 15,
             'phootwork\\collection\\' => 21,
@@ -76,6 +74,7 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         'S' =>
         array (
             'Symfony\\Runtime\\Symfony\\Component\\' => 34,
+            'Symfony\\Polyfill\\Time\\' => 22,
             'Symfony\\Polyfill\\Php86\\' => 23,
             'Symfony\\Polyfill\\Php85\\' => 23,
             'Symfony\\Polyfill\\Php84\\' => 23,
@@ -92,6 +91,7 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
             'Symfony\\Contracts\\Translation\\' => 30,
             'Symfony\\Contracts\\Service\\' => 26,
             'Symfony\\Contracts\\EventDispatcher\\' => 34,
+            'Symfony\\Contracts\\Cache\\' => 24,
             'Symfony\\Component\\Yaml\\' => 23,
             'Symfony\\Component\\VarExporter\\' => 30,
             'Symfony\\Component\\VarDumper\\' => 28,
@@ -114,7 +114,9 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
             'Symfony\\Component\\CssSelector\\' => 30,
             'Symfony\\Component\\Console\\' => 26,
             'Symfony\\Component\\Clock\\' => 24,
+            'Symfony\\Component\\Cache\\' => 24,
             'Symfony\\Bridge\\PsrHttpMessage\\' => 30,
+            'SelfUpdate\\' => 11,
         ),
         'R' =>
         array (
@@ -137,7 +139,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
             'PhpTuf\\ComposerStager\\' => 22,
             'PhpParser\\' => 10,
             'Peast\\' => 6,
-            'ParagonIE\\ConstantTime\\' => 23,
             'PHPStan\\' => 8,
             'PHPMailer\\PHPMailer\\' => 20,
         ),
@@ -165,6 +166,10 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
             'Lcobucci\\Clock\\' => 15,
             'Laravel\\Prompts\\' => 16,
         ),
+        'K' =>
+        array (
+            'Kevinrob\\GuzzleCache\\' => 21,
+        ),
         'J' =>
         array (
             'JsonSchema\\' => 11,
@@ -181,6 +186,10 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
             'GuzzleHttp\\' => 11,
             'Grasmash\\YamlCli\\' => 17,
             'Grasmash\\Expander\\' => 18,
+        ),
+        'F' =>
+        array (
+            'Firebase\\JWT\\' => 13,
         ),
         'E' =>
         array (
@@ -214,7 +223,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
             'Composer\\Semver\\' => 16,
             'Composer\\Installers\\' => 20,
             'Composer\\CustomDirectoryInstaller\\' => 34,
-            'CoderCat\\JWKToPEM\\' => 18,
             'Carbon\\Doctrine\\' => 16,
             'Carbon\\' => 7,
         ),
@@ -230,10 +238,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
     );
 
     public static $prefixDirsPsr4 = array (
-        'phpseclib3\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib',
-        ),
         'phpowermove\\docblock\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpowermove/docblock/src',
@@ -277,6 +281,10 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         'Symfony\\Runtime\\Symfony\\Component\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/runtime/Internal',
+        ),
+        'Symfony\\Polyfill\\Time\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/symfony/polyfill-time',
         ),
         'Symfony\\Polyfill\\Php86\\' =>
         array (
@@ -341,6 +349,10 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         'Symfony\\Contracts\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts',
+        ),
+        'Symfony\\Contracts\\Cache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/symfony/cache-contracts',
         ),
         'Symfony\\Component\\Yaml\\' =>
         array (
@@ -430,9 +442,17 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         array (
             0 => __DIR__ . '/..' . '/symfony/clock',
         ),
+        'Symfony\\Component\\Cache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/symfony/cache',
+        ),
         'Symfony\\Bridge\\PsrHttpMessage\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/psr-http-message-bridge',
+        ),
+        'SelfUpdate\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/consolidation/self-update/src',
         ),
         'Robo\\' =>
         array (
@@ -500,10 +520,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         array (
             0 => __DIR__ . '/..' . '/mck89/peast/lib/Peast',
         ),
-        'ParagonIE\\ConstantTime\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/paragonie/constant_time_encoding/src',
-        ),
         'PHPStan\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpstan/phpstan-deprecation-rules/src',
@@ -561,6 +577,10 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         array (
             0 => __DIR__ . '/..' . '/laravel/prompts/src',
         ),
+        'Kevinrob\\GuzzleCache\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/kevinrob/guzzle-cache-middleware/src',
+        ),
         'JsonSchema\\' =>
         array (
             0 => __DIR__ . '/..' . '/justinrainbow/json-schema/src/JsonSchema',
@@ -592,6 +612,10 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         'Grasmash\\Expander\\' =>
         array (
             0 => __DIR__ . '/..' . '/grasmash/expander/src',
+        ),
+        'Firebase\\JWT\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
         ),
         'Egulias\\EmailValidator\\' =>
         array (
@@ -689,10 +713,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         'Composer\\CustomDirectoryInstaller\\' =>
         array (
             0 => __DIR__ . '/..' . '/mnsami/composer-custom-directory-installer/src/Composer/CustomDirectoryInstaller',
-        ),
-        'CoderCat\\JWKToPEM\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/codercat/jwk-to-pem/src',
         ),
         'Carbon\\Doctrine\\' =>
         array (
@@ -847,8 +867,11 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         'Symfony\\Component\\HttpKernel\\HttpKernelInterface' => __DIR__ . '/..' . '/symfony/http-kernel/HttpKernelInterface.php',
         'Symfony\\Component\\HttpKernel\\TerminableInterface' => __DIR__ . '/..' . '/symfony/http-kernel/TerminableInterface.php',
         'System' => __DIR__ . '/..' . '/pear/pear-core-minimal/src/System.php',
+        'Time\\Duration' => __DIR__ . '/..' . '/symfony/polyfill-time/Resources/stubs/Time/Duration.php',
+        'Time\\TimeException' => __DIR__ . '/..' . '/symfony/polyfill-time/Resources/stubs/Time/TimeException.php',
         'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
         'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
+        '©' => __DIR__ . '/..' . '/symfony/cache/Traits/ValueWrapper.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

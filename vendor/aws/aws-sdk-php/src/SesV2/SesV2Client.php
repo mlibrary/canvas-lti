@@ -43,7 +43,13 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createConfigurationSet(array{
  *     ConfigurationSetName?: string,
  *     TrackingOptions?: array{CustomRedirectDomain?: string, HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY', ...},
- *     DeliveryOptions?: array{TlsPolicy?: 'OPTIONAL'|'REQUIRE', SendingPoolName?: string, MaxDeliverySeconds?: int, ...},
+ *     DeliveryOptions?: array{
+ *         TlsPolicy?: 'OPTIONAL'|'REQUIRE',
+ *         SendingPoolName?: string,
+ *         MaxDeliverySeconds?: int,
+ *         SharedPoolDeliveryMode?: 'ACCOUNT'|'GLOBAL'|'REGIONAL',
+ *         ...,
+ *     },
  *     ReputationOptions?: array{ReputationMetricsEnabled?: bool, LastFreshStart?: int|string|\DateTimeInterface, ...},
  *     SendingOptions?: array{SendingEnabled?: bool, ...},
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
@@ -66,7 +72,13 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createConfigurationSetAsync(array{
  *     ConfigurationSetName?: string,
  *     TrackingOptions?: array{CustomRedirectDomain?: string, HttpsPolicy?: 'OPTIONAL'|'REQUIRE'|'REQUIRE_OPEN_ONLY', ...},
- *     DeliveryOptions?: array{TlsPolicy?: 'OPTIONAL'|'REQUIRE', SendingPoolName?: string, MaxDeliverySeconds?: int, ...},
+ *     DeliveryOptions?: array{
+ *         TlsPolicy?: 'OPTIONAL'|'REQUIRE',
+ *         SendingPoolName?: string,
+ *         MaxDeliverySeconds?: int,
+ *         SharedPoolDeliveryMode?: 'ACCOUNT'|'GLOBAL'|'REGIONAL',
+ *         ...,
+ *     },
  *     ReputationOptions?: array{ReputationMetricsEnabled?: bool, LastFreshStart?: int|string|\DateTimeInterface, ...},
  *     SendingOptions?: array{SendingEnabled?: bool, ...},
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
@@ -554,9 +566,9 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise getTenantAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getTenantAsync(array{TenantName?: string, ...} $args = [])
  * @method \Aws\Result listConfigurationSets(array $args = [])
- * @phpstan-method \Aws\Result listConfigurationSets(array{NextToken?: string, PageSize?: int, ...} $args = [])
+ * @phpstan-method \Aws\Result listConfigurationSets(array{Filter?: array<string, string>, NextToken?: string, PageSize?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listConfigurationSetsAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise listConfigurationSetsAsync(array{NextToken?: string, PageSize?: int, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listConfigurationSetsAsync(array{Filter?: array<string, string>, NextToken?: string, PageSize?: int, ...} $args = [])
  * @method \Aws\Result listContactLists(array $args = [])
  * @phpstan-method \Aws\Result listContactLists(array{PageSize?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listContactListsAsync(array $args = [])
@@ -616,9 +628,9 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result listEmailIdentities(array $args = [])
- * @phpstan-method \Aws\Result listEmailIdentities(array{NextToken?: string, PageSize?: int, ...} $args = [])
+ * @phpstan-method \Aws\Result listEmailIdentities(array{Filter?: array<string, string>, NextToken?: string, PageSize?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listEmailIdentitiesAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise listEmailIdentitiesAsync(array{NextToken?: string, PageSize?: int, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listEmailIdentitiesAsync(array{Filter?: array<string, string>, NextToken?: string, PageSize?: int, ...} $args = [])
  * @method \Aws\Result listEmailIdentityCertificates(array $args = [])
  * @phpstan-method \Aws\Result listEmailIdentityCertificates(array{EmailIdentity?: string, NextToken?: string, PageSize?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listEmailIdentityCertificatesAsync(array $args = [])
@@ -692,13 +704,17 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise listTenantResourcesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listTenantResourcesAsync(array{TenantName?: string, Filter?: array<string, string>, PageSize?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listTenants(array $args = [])
- * @phpstan-method \Aws\Result listTenants(array{NextToken?: string, PageSize?: int, ...} $args = [])
+ * @phpstan-method \Aws\Result listTenants(array{Filter?: array<string, string>, NextToken?: string, PageSize?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listTenantsAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise listTenantsAsync(array{NextToken?: string, PageSize?: int, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listTenantsAsync(array{Filter?: array<string, string>, NextToken?: string, PageSize?: int, ...} $args = [])
  * @method \Aws\Result putAccountDedicatedIpWarmupAttributes(array $args = [])
  * @phpstan-method \Aws\Result putAccountDedicatedIpWarmupAttributes(array{AutoWarmupEnabled?: bool, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise putAccountDedicatedIpWarmupAttributesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise putAccountDedicatedIpWarmupAttributesAsync(array{AutoWarmupEnabled?: bool, ...} $args = [])
+ * @method \Aws\Result putAccountDeliveryAttributes(array $args = [])
+ * @phpstan-method \Aws\Result putAccountDeliveryAttributes(array{SharedPoolDeliveryMode?: 'GLOBAL'|'REGIONAL', ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise putAccountDeliveryAttributesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise putAccountDeliveryAttributesAsync(array{SharedPoolDeliveryMode?: 'GLOBAL'|'REGIONAL', ...} $args = [])
  * @method \Aws\Result putAccountDetails(array $args = [])
  * @phpstan-method \Aws\Result putAccountDetails(array{
  *     MailType?: 'MARKETING'|'TRANSACTIONAL',
@@ -775,6 +791,7 @@ use Aws\AwsClient;
  *     TlsPolicy?: 'OPTIONAL'|'REQUIRE',
  *     SendingPoolName?: string,
  *     MaxDeliverySeconds?: int,
+ *     SharedPoolDeliveryMode?: 'ACCOUNT'|'GLOBAL'|'REGIONAL',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise putConfigurationSetDeliveryOptionsAsync(array $args = [])
@@ -783,6 +800,7 @@ use Aws\AwsClient;
  *     TlsPolicy?: 'OPTIONAL'|'REQUIRE',
  *     SendingPoolName?: string,
  *     MaxDeliverySeconds?: int,
+ *     SharedPoolDeliveryMode?: 'ACCOUNT'|'GLOBAL'|'REGIONAL',
  *     ...,
  * } $args = [])
  * @method \Aws\Result putConfigurationSetReputationOptions(array $args = [])

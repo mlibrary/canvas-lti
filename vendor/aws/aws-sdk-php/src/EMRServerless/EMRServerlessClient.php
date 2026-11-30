@@ -100,9 +100,21 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise getJobRunAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getJobRunAsync(array{applicationId?: string, jobRunId?: string, attempt?: int, ...} $args = [])
  * @method \Aws\Result getResourceDashboard(array $args = [])
- * @phpstan-method \Aws\Result getResourceDashboard(array{applicationId?: string, resourceId?: string, resourceType?: 'SESSION', ...} $args = [])
+ * @phpstan-method \Aws\Result getResourceDashboard(array{
+ *     applicationId?: string,
+ *     resourceId?: string,
+ *     resourceType?: 'SESSION',
+ *     accessSystemProfileLogs?: bool,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise getResourceDashboardAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise getResourceDashboardAsync(array{applicationId?: string, resourceId?: string, resourceType?: 'SESSION', ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getResourceDashboardAsync(array{
+ *     applicationId?: string,
+ *     resourceId?: string,
+ *     resourceType?: 'SESSION',
+ *     accessSystemProfileLogs?: bool,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result getSession(array $args = [])
  * @phpstan-method \Aws\Result getSession(array{applicationId?: string, sessionId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getSessionAsync(array $args = [])
@@ -207,6 +219,7 @@ use Aws\AwsClient;
  *     name?: string,
  *     mode?: 'BATCH'|'STREAMING',
  *     retryPolicy?: array{maxAttempts?: int, maxFailedAttemptsPerHour?: int, ...},
+ *     flexExecution?: array{enabled?: bool, ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise startJobRunAsync(array $args = [])
@@ -237,6 +250,7 @@ use Aws\AwsClient;
  *     name?: string,
  *     mode?: 'BATCH'|'STREAMING',
  *     retryPolicy?: array{maxAttempts?: int, maxFailedAttemptsPerHour?: int, ...},
+ *     flexExecution?: array{enabled?: bool, ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result startSession(array $args = [])

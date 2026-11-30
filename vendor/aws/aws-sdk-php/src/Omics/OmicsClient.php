@@ -125,7 +125,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createConfiguration(array{
  *     name?: string,
  *     description?: string,
- *     runConfigurations?: array{vpcConfig?: array{securityGroupIds?: list<string>, subnetIds?: list<string>, ...}, ...},
+ *     runConfigurations?: array{
+ *         vpcConfig?: array{securityGroupIds?: list<string>, subnetIds?: list<string>, vpcOwnerAccountId?: string, ...},
+ *         ...,
+ *     },
  *     tags?: array<string, string>,
  *     requestId?: string,
  *     ...,
@@ -134,7 +137,10 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createConfigurationAsync(array{
  *     name?: string,
  *     description?: string,
- *     runConfigurations?: array{vpcConfig?: array{securityGroupIds?: list<string>, subnetIds?: list<string>, ...}, ...},
+ *     runConfigurations?: array{
+ *         vpcConfig?: array{securityGroupIds?: list<string>, subnetIds?: list<string>, vpcOwnerAccountId?: string, ...},
+ *         ...,
+ *     },
  *     tags?: array<string, string>,
  *     requestId?: string,
  *     ...,
@@ -1207,6 +1213,9 @@ use Aws\AwsClient;
  *     configurationName?: string,
  *     sessionPolicy?: string,
  *     engineSettings?: array,
+ *     outputUriPrefixMode?: 'NONE_WITH_OVERWRITE'|'SERVICE_DEFINED',
+ *     requesterPaysEnabled?: bool,
+ *     parametersUri?: string,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise startRunAsync(array $args = [])
@@ -1235,6 +1244,9 @@ use Aws\AwsClient;
  *     configurationName?: string,
  *     sessionPolicy?: string,
  *     engineSettings?: array,
+ *     outputUriPrefixMode?: 'NONE_WITH_OVERWRITE'|'SERVICE_DEFINED',
+ *     requesterPaysEnabled?: bool,
+ *     parametersUri?: string,
  *     ...,
  * } $args = [])
  * @method \Aws\Result startRunBatch(array $args = [])
@@ -1266,6 +1278,7 @@ use Aws\AwsClient;
  *         sessionPolicy?: string,
  *         engineSettings?: array,
  *         scratchStorageMode?: 'LOCAL'|'SHARED',
+ *         requesterPaysEnabled?: bool,
  *         ...,
  *     },
  *     batchRunSettings?: array{inlineSettings?: list<array>, s3UriSettings?: string, ...},
@@ -1300,6 +1313,7 @@ use Aws\AwsClient;
  *         sessionPolicy?: string,
  *         engineSettings?: array,
  *         scratchStorageMode?: 'LOCAL'|'SHARED',
+ *         requesterPaysEnabled?: bool,
  *         ...,
  *     },
  *     batchRunSettings?: array{inlineSettings?: list<array>, s3UriSettings?: string, ...},

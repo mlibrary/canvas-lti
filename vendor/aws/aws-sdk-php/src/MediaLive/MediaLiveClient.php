@@ -119,7 +119,7 @@ use Aws\AwsClient;
  *         ...,
  *     }>,
  *     InputSpecification?: array{
- *         Codec?: 'AVC'|'HEVC'|'MPEG2',
+ *         Codec?: 'AVC'|'HEVC'|'JPEGXS'|'MPEG2',
  *         MaximumBitrate?: 'MAX_10_MBPS'|'MAX_20_MBPS'|'MAX_50_MBPS',
  *         Resolution?: 'HD'|'SD'|'UHD',
  *         ...,
@@ -156,6 +156,7 @@ use Aws\AwsClient;
  *         EnrichmentMethods?: list<'SCTE35_ELEMENTAL_INFERENCE_QUERY_PARAMS'>,
  *         ...,
  *     },
+ *     JpegXsInputSpecification?: array{Codec?: 'AVC'|'HEVC'|'JPEGXS'|'MPEG2', MaximumBitrate?: 'MAX_500_MBPS', Resolution?: 'HD', ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createChannelAsync(array $args = [])
@@ -222,7 +223,7 @@ use Aws\AwsClient;
  *         ...,
  *     }>,
  *     InputSpecification?: array{
- *         Codec?: 'AVC'|'HEVC'|'MPEG2',
+ *         Codec?: 'AVC'|'HEVC'|'JPEGXS'|'MPEG2',
  *         MaximumBitrate?: 'MAX_10_MBPS'|'MAX_20_MBPS'|'MAX_50_MBPS',
  *         Resolution?: 'HD'|'SD'|'UHD',
  *         ...,
@@ -259,6 +260,7 @@ use Aws\AwsClient;
  *         EnrichmentMethods?: list<'SCTE35_ELEMENTAL_INFERENCE_QUERY_PARAMS'>,
  *         ...,
  *     },
+ *     JpegXsInputSpecification?: array{Codec?: 'AVC'|'HEVC'|'JPEGXS'|'MPEG2', MaximumBitrate?: 'MAX_500_MBPS', Resolution?: 'HD', ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result createInput(array $args = [])
@@ -683,7 +685,7 @@ use Aws\AwsClient;
  *         ...,
  *     }>,
  *     InputSpecification?: array{
- *         Codec?: 'AVC'|'HEVC'|'MPEG2',
+ *         Codec?: 'AVC'|'HEVC'|'JPEGXS'|'MPEG2',
  *         MaximumBitrate?: 'MAX_10_MBPS'|'MAX_20_MBPS'|'MAX_50_MBPS',
  *         Resolution?: 'HD'|'SD'|'UHD',
  *         ...,
@@ -713,6 +715,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     SpecialRouterSettings?: array{RouterArn?: string, ...},
+ *     JpegXsInputSpecification?: array{Codec?: 'AVC'|'HEVC'|'JPEGXS'|'MPEG2', MaximumBitrate?: 'MAX_500_MBPS', Resolution?: 'HD', ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateChannelAsync(array $args = [])
@@ -779,7 +782,7 @@ use Aws\AwsClient;
  *         ...,
  *     }>,
  *     InputSpecification?: array{
- *         Codec?: 'AVC'|'HEVC'|'MPEG2',
+ *         Codec?: 'AVC'|'HEVC'|'JPEGXS'|'MPEG2',
  *         MaximumBitrate?: 'MAX_10_MBPS'|'MAX_20_MBPS'|'MAX_50_MBPS',
  *         Resolution?: 'HD'|'SD'|'UHD',
  *         ...,
@@ -809,6 +812,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     SpecialRouterSettings?: array{RouterArn?: string, ...},
+ *     JpegXsInputSpecification?: array{Codec?: 'AVC'|'HEVC'|'JPEGXS'|'MPEG2', MaximumBitrate?: 'MAX_500_MBPS', Resolution?: 'HD', ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateChannelClass(array $args = [])
@@ -1075,7 +1079,7 @@ use Aws\AwsClient;
  *     Period?: int,
  *     Statistic?: 'Average'|'Maximum'|'Minimum'|'SampleCount'|'Sum',
  *     Tags?: array<string, string>,
- *     TargetResourceType?: 'CLOUDFRONT_DISTRIBUTION'|'MEDIACONNECT_FLOW'|'MEDIALIVE_CHANNEL'|'MEDIALIVE_INPUT_DEVICE'|'MEDIALIVE_MULTIPLEX'|'MEDIAPACKAGE_CHANNEL'|'MEDIAPACKAGE_ORIGIN_ENDPOINT'|'MEDIATAILOR_PLAYBACK_CONFIGURATION'|'S3_BUCKET',
+ *     TargetResourceType?: 'CLOUDFRONT_DISTRIBUTION'|'ELEMENTAL_INFERENCE_FEED'|'MEDIACONNECT_FLOW'|'MEDIALIVE_CHANNEL'|'MEDIALIVE_INPUT_DEVICE'|'MEDIALIVE_MULTIPLEX'|'MEDIAPACKAGE_CHANNEL'|'MEDIAPACKAGE_ORIGIN_ENDPOINT'|'MEDIATAILOR_PLAYBACK_CONFIGURATION'|'S3_BUCKET',
  *     Threshold?: float,
  *     TreatMissingData?: 'breaching'|'ignore'|'missing'|'notBreaching',
  *     RequestId?: string,
@@ -1093,7 +1097,7 @@ use Aws\AwsClient;
  *     Period?: int,
  *     Statistic?: 'Average'|'Maximum'|'Minimum'|'SampleCount'|'Sum',
  *     Tags?: array<string, string>,
- *     TargetResourceType?: 'CLOUDFRONT_DISTRIBUTION'|'MEDIACONNECT_FLOW'|'MEDIALIVE_CHANNEL'|'MEDIALIVE_INPUT_DEVICE'|'MEDIALIVE_MULTIPLEX'|'MEDIAPACKAGE_CHANNEL'|'MEDIAPACKAGE_ORIGIN_ENDPOINT'|'MEDIATAILOR_PLAYBACK_CONFIGURATION'|'S3_BUCKET',
+ *     TargetResourceType?: 'CLOUDFRONT_DISTRIBUTION'|'ELEMENTAL_INFERENCE_FEED'|'MEDIACONNECT_FLOW'|'MEDIALIVE_CHANNEL'|'MEDIALIVE_INPUT_DEVICE'|'MEDIALIVE_MULTIPLEX'|'MEDIAPACKAGE_CHANNEL'|'MEDIAPACKAGE_ORIGIN_ENDPOINT'|'MEDIATAILOR_PLAYBACK_CONFIGURATION'|'S3_BUCKET',
  *     Threshold?: float,
  *     TreatMissingData?: 'breaching'|'ignore'|'missing'|'notBreaching',
  *     RequestId?: string,
@@ -1279,7 +1283,7 @@ use Aws\AwsClient;
  *     Name?: string,
  *     Period?: int,
  *     Statistic?: 'Average'|'Maximum'|'Minimum'|'SampleCount'|'Sum',
- *     TargetResourceType?: 'CLOUDFRONT_DISTRIBUTION'|'MEDIACONNECT_FLOW'|'MEDIALIVE_CHANNEL'|'MEDIALIVE_INPUT_DEVICE'|'MEDIALIVE_MULTIPLEX'|'MEDIAPACKAGE_CHANNEL'|'MEDIAPACKAGE_ORIGIN_ENDPOINT'|'MEDIATAILOR_PLAYBACK_CONFIGURATION'|'S3_BUCKET',
+ *     TargetResourceType?: 'CLOUDFRONT_DISTRIBUTION'|'ELEMENTAL_INFERENCE_FEED'|'MEDIACONNECT_FLOW'|'MEDIALIVE_CHANNEL'|'MEDIALIVE_INPUT_DEVICE'|'MEDIALIVE_MULTIPLEX'|'MEDIAPACKAGE_CHANNEL'|'MEDIAPACKAGE_ORIGIN_ENDPOINT'|'MEDIATAILOR_PLAYBACK_CONFIGURATION'|'S3_BUCKET',
  *     Threshold?: float,
  *     TreatMissingData?: 'breaching'|'ignore'|'missing'|'notBreaching',
  *     ...,
@@ -1296,7 +1300,7 @@ use Aws\AwsClient;
  *     Name?: string,
  *     Period?: int,
  *     Statistic?: 'Average'|'Maximum'|'Minimum'|'SampleCount'|'Sum',
- *     TargetResourceType?: 'CLOUDFRONT_DISTRIBUTION'|'MEDIACONNECT_FLOW'|'MEDIALIVE_CHANNEL'|'MEDIALIVE_INPUT_DEVICE'|'MEDIALIVE_MULTIPLEX'|'MEDIAPACKAGE_CHANNEL'|'MEDIAPACKAGE_ORIGIN_ENDPOINT'|'MEDIATAILOR_PLAYBACK_CONFIGURATION'|'S3_BUCKET',
+ *     TargetResourceType?: 'CLOUDFRONT_DISTRIBUTION'|'ELEMENTAL_INFERENCE_FEED'|'MEDIACONNECT_FLOW'|'MEDIALIVE_CHANNEL'|'MEDIALIVE_INPUT_DEVICE'|'MEDIALIVE_MULTIPLEX'|'MEDIAPACKAGE_CHANNEL'|'MEDIAPACKAGE_ORIGIN_ENDPOINT'|'MEDIATAILOR_PLAYBACK_CONFIGURATION'|'S3_BUCKET',
  *     Threshold?: float,
  *     TreatMissingData?: 'breaching'|'ignore'|'missing'|'notBreaching',
  *     ...,

@@ -1,0 +1,11 @@
+request_path:
+  id: request_path
+  negate: false
+  pages: ''
+exclude_admin_routes: true
+exclude_routes:
+  - /admin
+  - '/admin/*'
+  - /user
+  - '/user/*'
+frame_ancestors: []

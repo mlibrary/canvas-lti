@@ -1,10 +1,45 @@
 <?php
 
 /**
- * Implements hook_uninstall().
-*/
-function allow_iframed_site_uninstall() {
+ * @file
+ * Install, update and uninstall functions for Allow iFramed Site.
+ */
+
+use Drupal\allow_iframed_site\EventSubscriber\RemoveXFrameOptionsSubscriber;
+
+/**
+ * Ensure the default configuration exists.
+ */
+function allow_iframed_site_update_10001(): string {
   $config = \Drupal::configFactory()->getEditable('allow_iframed_site.settings');
-  $config->delete();
-  $logger = \Drupal::logger('allow_iframed_site');
+  $messages = [];
+
+  $request_path = $config->get('request_path');
+  if (!is_array($request_path) || empty($request_path['pages'])) {
+    $config->set('request_path', [
+      'id' => 'request_path',
+      'negate' => FALSE,
+      'pages' => '',
+    ]);
+    $messages[] = t('No pages are configured, so the X-Frame-Options header is now kept on all pages.');
+  }
+
+  if ($config->get('exclude_admin_routes') === NULL) {
+    $config->set('exclude_admin_routes', TRUE);
+    $messages[] = t('Administrative pages can no longer be embedded in iframes. This can be changed in the settings, but is not recommended.');
+  }
+
+  if ($config->get('exclude_routes') === NULL) {
+    $config->set('exclude_routes', RemoveXFrameOptionsSubscriber::DEFAULT_EXCLUDE_ROUTES);
+    $messages[] = t('Pages below /admin and /user, such as the login form, can no longer be embedded in iframes, even if they match the allowed pages. Remove them from the excluded pages if you need to embed them.');
+  }
+
+  if ($config->get('frame_ancestors') === NULL) {
+    $config->set('frame_ancestors', []);
+    $messages[] = t('You can now restrict which sites may embed the allowed pages. Until you do, any site may embed them, as before.');
+  }
+
+  $config->save();
+  $messages[] = t('Review the settings at /admin/config/system/allow_iframed_site.');
+  return implode(' ', array_map('strval', $messages));
 }

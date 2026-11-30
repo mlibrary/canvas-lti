@@ -19,12 +19,14 @@ use Aws\AwsClient;
  *             agentElevatedRoleArnStatus?: 'invalid'|'pending-confirmation'|'valid',
  *             ...,
  *         },
+ *         sourceAwsOrg?: array{accountType?: 'source', organizationalUnit?: array, deploymentState?: array, ...},
  *         aws?: array{
  *             assumableRoleArn?: string,
  *             accountId?: string,
  *             accountType?: 'monitor',
  *             agentElevatedRoleArn?: string,
  *             agentElevatedRoleArnStatus?: 'invalid'|'pending-confirmation'|'valid',
+ *             serviceManagementRoleArn?: string,
  *             ...,
  *         },
  *         github?: array{
@@ -34,6 +36,7 @@ use Aws\AwsClient;
  *             ownerType?: 'organization'|'user',
  *             instanceIdentifier?: string,
  *             runtimeRoleArn?: string,
+ *             releaseManagementAssociationId?: string,
  *             ...,
  *         },
  *         slack?: array{workspaceId?: string, workspaceName?: string, transmissionTarget?: array, bidirectional?: array, ...},
@@ -42,7 +45,14 @@ use Aws\AwsClient;
  *         mcpservernewrelic?: array{accountId?: string, endpoint?: string, ...},
  *         mcpserverdatadog?: array{enabledElevatedTools?: list<array>, ...},
  *         mcpserver?: array{tools?: list<string>, toolDetails?: list<array>, ...},
- *         gitlab?: array{projectId?: string, projectPath?: string, instanceIdentifier?: string, runtimeRoleArn?: string, ...},
+ *         gitlab?: array{
+ *             projectId?: string,
+ *             projectPath?: string,
+ *             instanceIdentifier?: string,
+ *             runtimeRoleArn?: string,
+ *             releaseManagementAssociationId?: string,
+ *             ...,
+ *         },
  *         mcpserversplunk?: array,
  *         eventChannel?: array,
  *         azure?: array{subscriptionId?: string, ...},
@@ -58,6 +68,8 @@ use Aws\AwsClient;
  *         mcpserversigv4?: array{tools?: list<string>, toolDetails?: list<array>, ...},
  *         remoteagent?: array,
  *         remoteagentsigv4?: array,
+ *         msteams?: array{teamId?: string, teamName?: string, transmissionTarget?: array, bidirectional?: array, ...},
+ *         releaseManagement?: array{name?: string, networkAccess?: array, ...},
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
@@ -77,12 +89,14 @@ use Aws\AwsClient;
  *             agentElevatedRoleArnStatus?: 'invalid'|'pending-confirmation'|'valid',
  *             ...,
  *         },
+ *         sourceAwsOrg?: array{accountType?: 'source', organizationalUnit?: array, deploymentState?: array, ...},
  *         aws?: array{
  *             assumableRoleArn?: string,
  *             accountId?: string,
  *             accountType?: 'monitor',
  *             agentElevatedRoleArn?: string,
  *             agentElevatedRoleArnStatus?: 'invalid'|'pending-confirmation'|'valid',
+ *             serviceManagementRoleArn?: string,
  *             ...,
  *         },
  *         github?: array{
@@ -92,6 +106,7 @@ use Aws\AwsClient;
  *             ownerType?: 'organization'|'user',
  *             instanceIdentifier?: string,
  *             runtimeRoleArn?: string,
+ *             releaseManagementAssociationId?: string,
  *             ...,
  *         },
  *         slack?: array{workspaceId?: string, workspaceName?: string, transmissionTarget?: array, bidirectional?: array, ...},
@@ -100,7 +115,14 @@ use Aws\AwsClient;
  *         mcpservernewrelic?: array{accountId?: string, endpoint?: string, ...},
  *         mcpserverdatadog?: array{enabledElevatedTools?: list<array>, ...},
  *         mcpserver?: array{tools?: list<string>, toolDetails?: list<array>, ...},
- *         gitlab?: array{projectId?: string, projectPath?: string, instanceIdentifier?: string, runtimeRoleArn?: string, ...},
+ *         gitlab?: array{
+ *             projectId?: string,
+ *             projectPath?: string,
+ *             instanceIdentifier?: string,
+ *             runtimeRoleArn?: string,
+ *             releaseManagementAssociationId?: string,
+ *             ...,
+ *         },
  *         mcpserversplunk?: array,
  *         eventChannel?: array,
  *         azure?: array{subscriptionId?: string, ...},
@@ -116,6 +138,8 @@ use Aws\AwsClient;
  *         mcpserversigv4?: array{tools?: list<string>, toolDetails?: list<array>, ...},
  *         remoteagent?: array,
  *         remoteagentsigv4?: array,
+ *         msteams?: array{teamId?: string, teamName?: string, transmissionTarget?: array, bidirectional?: array, ...},
+ *         releaseManagement?: array{name?: string, networkAccess?: array, ...},
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
@@ -130,6 +154,7 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     tags?: array<string, string>,
  *     preferences?: array<string, bool>,
+ *     awsSourceMode?: 'organization'|'standalone',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createAgentSpaceAsync(array $args = [])
@@ -141,6 +166,7 @@ use Aws\AwsClient;
  *     clientToken?: string,
  *     tags?: array<string, string>,
  *     preferences?: array<string, bool>,
+ *     awsSourceMode?: 'organization'|'standalone',
  *     ...,
  * } $args = [])
  * @method \Aws\Result createAsset(array $args = [])
@@ -202,7 +228,7 @@ use Aws\AwsClient;
  *         associationId?: string,
  *         ...,
  *     },
- *     taskType?: 'EVALUATION'|'INVESTIGATION'|'RELEASE_READINESS_REVIEW'|'RELEASE_TESTING',
+ *     taskType?: 'CODE_CHANGE_RISK_ANALYSIS'|'EVALUATION'|'INVESTIGATION'|'RELEASE_READINESS_REVIEW'|'RELEASE_TESTING',
  *     title?: string,
  *     description?: string,
  *     priority?: 'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL',
@@ -220,7 +246,7 @@ use Aws\AwsClient;
  *         associationId?: string,
  *         ...,
  *     },
- *     taskType?: 'EVALUATION'|'INVESTIGATION'|'RELEASE_READINESS_REVIEW'|'RELEASE_TESTING',
+ *     taskType?: 'CODE_CHANGE_RISK_ANALYSIS'|'EVALUATION'|'INVESTIGATION'|'RELEASE_READINESS_REVIEW'|'RELEASE_TESTING',
  *     title?: string,
  *     description?: string,
  *     priority?: 'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL',
@@ -279,7 +305,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createTrigger(array{
  *     agentSpaceId?: string,
  *     type?: string,
- *     condition?: array{schedule?: array{expression?: string, ...}, ...},
+ *     condition?: array{schedule?: array{expression?: string, spec?: array, ...}, ...},
  *     action?: array,
  *     status?: string,
  *     clientToken?: string,
@@ -289,7 +315,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createTriggerAsync(array{
  *     agentSpaceId?: string,
  *     type?: string,
- *     condition?: array{schedule?: array{expression?: string, ...}, ...},
+ *     condition?: array{schedule?: array{expression?: string, spec?: array, ...}, ...},
  *     action?: array,
  *     status?: string,
  *     clientToken?: string,
@@ -360,9 +386,9 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise getAccountUsageAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getAccountUsageAsync(array{...} $args = [])
  * @method \Aws\Result getAgentSpace(array $args = [])
- * @phpstan-method \Aws\Result getAgentSpace(array{agentSpaceId?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result getAgentSpace(array{agentSpaceId?: string, includedData?: 'ALL_DATA'|'METADATA_ONLY', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getAgentSpaceAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise getAgentSpaceAsync(array{agentSpaceId?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getAgentSpaceAsync(array{agentSpaceId?: string, includedData?: 'ALL_DATA'|'METADATA_ONLY', ...} $args = [])
  * @method \Aws\Result getAsset(array $args = [])
  * @phpstan-method \Aws\Result getAsset(array{agentSpaceId?: string, assetId?: string, assetVersion?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getAssetAsync(array $args = [])
@@ -383,6 +409,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result getBacklogTask(array{agentSpaceId?: string, taskId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getBacklogTaskAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getBacklogTaskAsync(array{agentSpaceId?: string, taskId?: string, ...} $args = [])
+ * @method \Aws\Result getChat(array $args = [])
+ * @phpstan-method \Aws\Result getChat(array{agentSpaceId?: string, executionId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise getChatAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise getChatAsync(array{agentSpaceId?: string, executionId?: string, ...} $args = [])
  * @method \Aws\Result getOperatorApp(array $args = [])
  * @phpstan-method \Aws\Result getOperatorApp(array{agentSpaceId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise getOperatorAppAsync(array $args = [])
@@ -400,9 +430,9 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise getTriggerAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise getTriggerAsync(array{agentSpaceId?: string, triggerId?: string, ...} $args = [])
  * @method \Aws\Result listAgentSpaces(array $args = [])
- * @phpstan-method \Aws\Result listAgentSpaces(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result listAgentSpaces(array{maxResults?: int, nextToken?: string, includedData?: 'ALL_DATA'|'METADATA_ONLY', ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listAgentSpacesAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise listAgentSpacesAsync(array{maxResults?: int, nextToken?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listAgentSpacesAsync(array{maxResults?: int, nextToken?: string, includedData?: 'ALL_DATA'|'METADATA_ONLY', ...} $args = [])
  * @method \Aws\Result listAssetFiles(array $args = [])
  * @phpstan-method \Aws\Result listAssetFiles(array{agentSpaceId?: string, assetId?: string, assetVersion?: int, nextToken?: string, maxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listAssetFilesAsync(array $args = [])
@@ -447,7 +477,7 @@ use Aws\AwsClient;
  *         createdBefore?: int|string|\DateTimeInterface,
  *         priority?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
  *         status?: list<'CANCELED'|'COMPLETED'|'FAILED'|'IN_PROGRESS'|'LINKED'|'PENDING_CUSTOMER_APPROVAL'|'PENDING_START'|'PENDING_TRIAGE'|'SKIPPED'|'TIMED_OUT'|'WAITING'>,
- *         taskType?: list<'EVALUATION'|'INVESTIGATION'|'RELEASE_READINESS_REVIEW'|'RELEASE_TESTING'>,
+ *         taskType?: list<'CODE_CHANGE_RISK_ANALYSIS'|'EVALUATION'|'INVESTIGATION'|'RELEASE_READINESS_REVIEW'|'RELEASE_TESTING'>,
  *         primaryTaskId?: string,
  *         ...,
  *     },
@@ -465,7 +495,7 @@ use Aws\AwsClient;
  *         createdBefore?: int|string|\DateTimeInterface,
  *         priority?: list<'CRITICAL'|'HIGH'|'LOW'|'MEDIUM'|'MINIMAL'>,
  *         status?: list<'CANCELED'|'COMPLETED'|'FAILED'|'IN_PROGRESS'|'LINKED'|'PENDING_CUSTOMER_APPROVAL'|'PENDING_START'|'PENDING_TRIAGE'|'SKIPPED'|'TIMED_OUT'|'WAITING'>,
- *         taskType?: list<'EVALUATION'|'INVESTIGATION'|'RELEASE_READINESS_REVIEW'|'RELEASE_TESTING'>,
+ *         taskType?: list<'CODE_CHANGE_RISK_ANALYSIS'|'EVALUATION'|'INVESTIGATION'|'RELEASE_READINESS_REVIEW'|'RELEASE_TESTING'>,
  *         primaryTaskId?: string,
  *         ...,
  *     },
@@ -476,9 +506,23 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result listChats(array $args = [])
- * @phpstan-method \Aws\Result listChats(array{agentSpaceId?: string, userId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result listChats(array{
+ *     agentSpaceId?: string,
+ *     userId?: string,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     archiveStatus?: 'ACTIVE'|'ARCHIVED',
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listChatsAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise listChatsAsync(array{agentSpaceId?: string, userId?: string, maxResults?: int, nextToken?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listChatsAsync(array{
+ *     agentSpaceId?: string,
+ *     userId?: string,
+ *     maxResults?: int,
+ *     nextToken?: string,
+ *     archiveStatus?: 'ACTIVE'|'ARCHIVED',
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result listExecutions(array $args = [])
  * @phpstan-method \Aws\Result listExecutions(array{agentSpaceId?: string, taskId?: string, limit?: int, nextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listExecutionsAsync(array $args = [])
@@ -555,14 +599,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listServices(array{
  *     maxResults?: int,
  *     nextToken?: string,
- *     filterServiceType?: 'azure'|'azuredevops'|'azureidentity'|'dynatrace'|'eventChannel'|'github'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow'|'slack',
+ *     filterServiceType?: 'azure'|'azuredevops'|'azureidentity'|'dynatrace'|'eventChannel'|'github'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'msteams'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow'|'slack',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise listServicesAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listServicesAsync(array{
  *     maxResults?: int,
  *     nextToken?: string,
- *     filterServiceType?: 'azure'|'azuredevops'|'azureidentity'|'dynatrace'|'eventChannel'|'github'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow'|'slack',
+ *     filterServiceType?: 'azure'|'azuredevops'|'azureidentity'|'dynatrace'|'eventChannel'|'github'|'gitlab'|'mcpserver'|'mcpserverdatadog'|'mcpservergrafana'|'mcpservernewrelic'|'mcpserversigv4'|'mcpserversplunk'|'msteams'|'pagerduty'|'remoteagent'|'remoteagentsigv4'|'servicenow'|'slack',
  *     ...,
  * } $args = [])
  * @method \Aws\Result listTagsForResource(array $args = [])
@@ -708,6 +752,7 @@ use Aws\AwsClient;
  *     description?: string,
  *     locale?: string,
  *     preferences?: array<string, bool>,
+ *     awsSourceMode?: 'organization'|'standalone',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateAgentSpaceAsync(array $args = [])
@@ -717,6 +762,7 @@ use Aws\AwsClient;
  *     description?: string,
  *     locale?: string,
  *     preferences?: array<string, bool>,
+ *     awsSourceMode?: 'organization'|'standalone',
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateApprovalAction(array $args = [])
@@ -803,12 +849,14 @@ use Aws\AwsClient;
  *             agentElevatedRoleArnStatus?: 'invalid'|'pending-confirmation'|'valid',
  *             ...,
  *         },
+ *         sourceAwsOrg?: array{accountType?: 'source', organizationalUnit?: array, deploymentState?: array, ...},
  *         aws?: array{
  *             assumableRoleArn?: string,
  *             accountId?: string,
  *             accountType?: 'monitor',
  *             agentElevatedRoleArn?: string,
  *             agentElevatedRoleArnStatus?: 'invalid'|'pending-confirmation'|'valid',
+ *             serviceManagementRoleArn?: string,
  *             ...,
  *         },
  *         github?: array{
@@ -818,6 +866,7 @@ use Aws\AwsClient;
  *             ownerType?: 'organization'|'user',
  *             instanceIdentifier?: string,
  *             runtimeRoleArn?: string,
+ *             releaseManagementAssociationId?: string,
  *             ...,
  *         },
  *         slack?: array{workspaceId?: string, workspaceName?: string, transmissionTarget?: array, bidirectional?: array, ...},
@@ -826,7 +875,14 @@ use Aws\AwsClient;
  *         mcpservernewrelic?: array{accountId?: string, endpoint?: string, ...},
  *         mcpserverdatadog?: array{enabledElevatedTools?: list<array>, ...},
  *         mcpserver?: array{tools?: list<string>, toolDetails?: list<array>, ...},
- *         gitlab?: array{projectId?: string, projectPath?: string, instanceIdentifier?: string, runtimeRoleArn?: string, ...},
+ *         gitlab?: array{
+ *             projectId?: string,
+ *             projectPath?: string,
+ *             instanceIdentifier?: string,
+ *             runtimeRoleArn?: string,
+ *             releaseManagementAssociationId?: string,
+ *             ...,
+ *         },
  *         mcpserversplunk?: array,
  *         eventChannel?: array,
  *         azure?: array{subscriptionId?: string, ...},
@@ -842,6 +898,8 @@ use Aws\AwsClient;
  *         mcpserversigv4?: array{tools?: list<string>, toolDetails?: list<array>, ...},
  *         remoteagent?: array,
  *         remoteagentsigv4?: array,
+ *         msteams?: array{teamId?: string, teamName?: string, transmissionTarget?: array, bidirectional?: array, ...},
+ *         releaseManagement?: array{name?: string, networkAccess?: array, ...},
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
@@ -861,12 +919,14 @@ use Aws\AwsClient;
  *             agentElevatedRoleArnStatus?: 'invalid'|'pending-confirmation'|'valid',
  *             ...,
  *         },
+ *         sourceAwsOrg?: array{accountType?: 'source', organizationalUnit?: array, deploymentState?: array, ...},
  *         aws?: array{
  *             assumableRoleArn?: string,
  *             accountId?: string,
  *             accountType?: 'monitor',
  *             agentElevatedRoleArn?: string,
  *             agentElevatedRoleArnStatus?: 'invalid'|'pending-confirmation'|'valid',
+ *             serviceManagementRoleArn?: string,
  *             ...,
  *         },
  *         github?: array{
@@ -876,6 +936,7 @@ use Aws\AwsClient;
  *             ownerType?: 'organization'|'user',
  *             instanceIdentifier?: string,
  *             runtimeRoleArn?: string,
+ *             releaseManagementAssociationId?: string,
  *             ...,
  *         },
  *         slack?: array{workspaceId?: string, workspaceName?: string, transmissionTarget?: array, bidirectional?: array, ...},
@@ -884,7 +945,14 @@ use Aws\AwsClient;
  *         mcpservernewrelic?: array{accountId?: string, endpoint?: string, ...},
  *         mcpserverdatadog?: array{enabledElevatedTools?: list<array>, ...},
  *         mcpserver?: array{tools?: list<string>, toolDetails?: list<array>, ...},
- *         gitlab?: array{projectId?: string, projectPath?: string, instanceIdentifier?: string, runtimeRoleArn?: string, ...},
+ *         gitlab?: array{
+ *             projectId?: string,
+ *             projectPath?: string,
+ *             instanceIdentifier?: string,
+ *             runtimeRoleArn?: string,
+ *             releaseManagementAssociationId?: string,
+ *             ...,
+ *         },
  *         mcpserversplunk?: array,
  *         eventChannel?: array,
  *         azure?: array{subscriptionId?: string, ...},
@@ -900,6 +968,8 @@ use Aws\AwsClient;
  *         mcpserversigv4?: array{tools?: list<string>, toolDetails?: list<array>, ...},
  *         remoteagent?: array,
  *         remoteagentsigv4?: array,
+ *         msteams?: array{teamId?: string, teamName?: string, transmissionTarget?: array, bidirectional?: array, ...},
+ *         releaseManagement?: array{name?: string, networkAccess?: array, ...},
  *         ...,
  *     },
  *     capabilities?: array<string, array{enabled?: bool, triggerFilterGroups?: list<array>, ...}>,
@@ -918,6 +988,24 @@ use Aws\AwsClient;
  *     agentSpaceId?: string,
  *     taskId?: string,
  *     taskStatus?: 'CANCELED'|'COMPLETED'|'FAILED'|'IN_PROGRESS'|'LINKED'|'PENDING_CUSTOMER_APPROVAL'|'PENDING_START'|'PENDING_TRIAGE'|'SKIPPED'|'TIMED_OUT'|'WAITING',
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result updateChat(array $args = [])
+ * @phpstan-method \Aws\Result updateChat(array{
+ *     agentSpaceId?: string,
+ *     executionId?: string,
+ *     summary?: string,
+ *     archiveStatus?: 'ACTIVE'|'ARCHIVED',
+ *     clientToken?: string,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise updateChatAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise updateChatAsync(array{
+ *     agentSpaceId?: string,
+ *     executionId?: string,
+ *     summary?: string,
+ *     archiveStatus?: 'ACTIVE'|'ARCHIVED',
  *     clientToken?: string,
  *     ...,
  * } $args = [])
