@@ -140,7 +140,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
             'PhpParser\\' => 10,
             'Peast\\' => 6,
             'PHPStan\\' => 8,
-            'PHPMailer\\PHPMailer\\' => 20,
         ),
         'O' =>
         array (
@@ -523,10 +522,6 @@ class ComposerStaticInit243c0f8eb445e797e727f14305cf6395
         'PHPStan\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpstan/phpstan-deprecation-rules/src',
-        ),
-        'PHPMailer\\PHPMailer\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
         ),
         'OAT\\Library\\Lti1p3DeepLinking\\' =>
         array (

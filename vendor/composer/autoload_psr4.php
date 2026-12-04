@@ -77,7 +77,6 @@ return array(
     'PhpParser\\' => array($vendorDir . '/nikic/php-parser/lib/PhpParser'),
     'Peast\\' => array($vendorDir . '/mck89/peast/lib/Peast'),
     'PHPStan\\' => array($vendorDir . '/phpstan/phpstan-deprecation-rules/src'),
-    'PHPMailer\\PHPMailer\\' => array($vendorDir . '/phpmailer/phpmailer/src'),
     'OAT\\Library\\Lti1p3DeepLinking\\' => array($vendorDir . '/oat-sa/lib-lti1p3-deep-linking/src'),
     'OAT\\Library\\Lti1p3Core\\' => array($vendorDir . '/oat-sa/lib-lti1p3-core/src'),
     'Nyholm\\Psr7\\' => array($vendorDir . '/nyholm/psr7/src'),
