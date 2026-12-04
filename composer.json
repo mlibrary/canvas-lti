@@ -78,7 +78,6 @@
         "drupal/quick_node_clone": "^1.16",
         "drupal/rabbit_hole": "^2.0@alpha",
         "drupal/s3fs": "^3.9",
-        "drupal/smtp": "^1.2",
         "drupal/symfony_mailer_lite": "^2",
         "drupal/term_csv_export_import": "^4.0",
         "drupal/token": "^1.13",
