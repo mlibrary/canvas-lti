@@ -6,7 +6,6 @@ use Drupal\Component\Render\MarkupInterface;
 use Drupal\Component\Utility\Html;
 use Drupal\Component\Utility\Random;
 use Drupal\Component\Utility\UrlHelper;
-use Drupal\Core\Annotation\Mail;
 use Drupal\Core\Asset\AssetOptimizerInterface;
 use Drupal\Core\Asset\AssetResolverInterface;
 use Drupal\Core\Asset\AttachedAssets;
@@ -14,12 +13,14 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\File\FileSystemInterface;
+use Drupal\Core\Mail\Attribute\Mail;
 use Drupal\Core\Mail\MailInterface;
 use Drupal\Core\Mail\MailManagerInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\Core\Site\Settings;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Theme\ThemeManagerInterface;
 use Drupal\mailsystem\MailsystemManager;
 use Drupal\symfony_mailer_lite\EmbeddedImage;
@@ -37,13 +38,12 @@ use TijsVerkoyen\CssToInlineStyles\CssToInlineStyles;
 
 /**
  * Provides a 'Drupal Symfony Mailer Lite' plugin to send emails.
- *
- * @Mail(
- *   id = "symfony_mailer_lite",
- *   label = @Translation("Drupal Symfony Mailer Lite"),
- *   description = @Translation("Drupal Symfony Mailer Lite Plugin.")
- * )
  */
+#[Mail(
+  id: 'symfony_mailer_lite',
+  label: new TranslatableMarkup('Drupal Symfony Mailer Lite'),
+  description: new TranslatableMarkup('Drupal Symfony Mailer Lite Plugin.')
+)]
 class SymfonyMailer implements MailInterface, ContainerFactoryPluginInterface {
 
   public const FORMAT_HTML = 'text/html';
@@ -191,7 +191,15 @@ class SymfonyMailer implements MailInterface, ContainerFactoryPluginInterface {
    *   The message as it should be sent.
    */
   public function format(array $message) {
-    $is_html = ($this->getContentType($message) === 'text/html');
+    $content_type = $this->getContentType($message);
+    $is_html = ($content_type === 'text/html');
+
+    // Keep the Content-Type header in sync with the format of the body, so
+    // that senders other than this plugin deliver the message correctly.
+    $current_content_type = isset($message['headers']['Content-Type']) ? strtolower(trim(explode(';', $message['headers']['Content-Type'])[0])) : NULL;
+    if ($current_content_type !== $content_type) {
+      $message['headers']['Content-Type'] = $content_type . '; charset=' . $this->getApplicableCharset($message);
+    }
 
     if ($is_html && empty($message['plain']) && $this->shouldGeneratePlain($message)) {
       // Generate plain text alternative. This must be done first with the
@@ -405,11 +413,16 @@ class SymfonyMailer implements MailInterface, ContainerFactoryPluginInterface {
       // some error prevented the email sending;
       $headers = ($email !== NULL) ? $email->getHeaders() : '';
       $headers = !empty($headers) ? nl2br($headers->toString()) : 'No headers were found.';
-      $this->logger->error(
-        'An attempt to send an e-mail message failed, and the following error
+      $log_message = 'An attempt to send an e-mail message failed, and the following error
         message was returned : @exception_message<br /><br />The e-mail carried
-        the following headers:<br /><br />@headers',
-        ['@exception_message' => $e->getMessage(), '@headers' => $headers]);
+        the following headers:<br /><br />@headers';
+      $context = ['@exception_message' => $e->getMessage(), '@headers' => $headers];
+      $transcript = $this->sanitizeTransportDebug($e->getDebug());
+      if ($transcript !== '') {
+        $log_message .= '<br /><br />The SMTP session transcript was:<br /><br /><pre>@transcript</pre>';
+        $context['@transcript'] = $transcript;
+      }
+      $this->logger->error($log_message, $context);
     }
     catch (\Exception $e) {
       $this->logger->error('An attempt to send an e-mail message failed, and the following error
@@ -420,6 +433,59 @@ class SymfonyMailer implements MailInterface, ContainerFactoryPluginInterface {
       );
     }
     return FALSE;
+  }
+
+  /**
+   * Sanitizes the debug output of a failed transport for logging.
+   *
+   * Only the lines of an SMTP session transcript are kept. Any other output,
+   * e.g. the HTTP client debug output of API transports, which contains
+   * request headers with API keys, is dropped. Client lines that carry
+   * credentials, i.e. the argument of an AUTH command and every client line
+   * that follows it until the server accepts or rejects the authentication,
+   * are replaced by "[redacted]".
+   *
+   * @param string $debug
+   *   The debug output of the transport exception.
+   *
+   * @return string
+   *   The sanitized SMTP session transcript, or an empty string if the debug
+   *   output does not contain any SMTP session lines.
+   */
+  protected function sanitizeTransportDebug(string $debug): string {
+    // An optional transport name prefix, added by the round-robin and
+    // failover transports to the first line of each transport section,
+    // followed by a timestamp and the direction of the SMTP line.
+    $pattern = '/^(?<prefix>(?<transport>Transport "[^"]*": )?\[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\] (?<direction>[<>]) )(?<payload>.*)$/';
+    $lines = [];
+    $redacting = FALSE;
+    foreach (explode("\n", $debug) as $line) {
+      $line = rtrim($line, "\r");
+      if ($line === '' || !preg_match($pattern, $line, $matches)) {
+        continue;
+      }
+      if ($matches['transport'] !== '') {
+        $redacting = FALSE;
+      }
+      $payload = $matches['payload'];
+      if ($matches['direction'] === '<') {
+        // The server accepted (235) or rejected (4xx, 5xx) the credentials.
+        if ($redacting && preg_match('/^(?:235|[45]\d{2})(?:[ -]|$)/', $payload)) {
+          $redacting = FALSE;
+        }
+      }
+      elseif ($redacting) {
+        $payload = '[redacted]';
+      }
+      elseif (preg_match('/^AUTH(?:\s|$)/i', $payload)) {
+        $redacting = TRUE;
+        if (preg_match('/^(AUTH\s+\S+)\s+\S/i', $payload, $auth)) {
+          $payload = $auth[1] . ' [redacted]';
+        }
+      }
+      $lines[] = $matches['prefix'] . $payload;
+    }
+    return implode("\n", $lines);
   }
 
   /**
@@ -606,7 +672,12 @@ class SymfonyMailer implements MailInterface, ContainerFactoryPluginInterface {
         if ($is_html) {
           // Convert to HTML. The default 'plain_text' format escapes markup,
           // converts new lines to <br> and converts URLs to links.
-          $body[] = check_markup($part, $text_format);
+          $build = [
+            '#type' => 'processed_text',
+            '#text' => $part,
+            '#format' => $text_format,
+          ];
+          $body[] = $this->renderer->renderInIsolation($build);
         }
         else {
           // The body will be plain text. However we need to convert to HTML
@@ -644,7 +715,7 @@ class SymfonyMailer implements MailInterface, ContainerFactoryPluginInterface {
       ];
     }
 
-    $message['body'] = $this->renderer->renderPlain($render);
+    $message['body'] = $this->renderer->renderInIsolation($render);
 
     if ($is_html) {
       // Process CSS from libraries.
@@ -671,7 +742,7 @@ class SymfonyMailer implements MailInterface, ContainerFactoryPluginInterface {
     }
     else {
       // Convert to plain text.
-      $message['body'] = (new Html2Text($message['body']))->getText();
+      $message['body'] = (new Html2Text($message['body'], ['width' => 0]))->getText();
     }
   }
 

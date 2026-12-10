@@ -42,7 +42,7 @@ abstract class GeneratorTestBase extends FunctionalTestBase {
       ->getInstanceFromDefinition($command_class);
 
     \assert($command instanceof Command);
-    $application->addCommand($command);
+    $application->add($command);
 
     $command_tester = new CommandTester($command);
     /** @psalm-var int<0, 1> $result */

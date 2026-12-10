@@ -6,19 +6,20 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
+use Drupal\symfony_mailer_lite\Attribute\SymfonyMailerLiteTransport;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Defines the SMTP Mail Transport plug-in.
- *
- * @SymfonyMailerLiteTransport(
- *   id = "smtp",
- *   label = @Translation("SMTP"),
- *   description = @Translation("Use an SMTP server to send emails."),
- * )
  */
+#[SymfonyMailerLiteTransport(
+  id: 'smtp',
+  label: new TranslatableMarkup('SMTP'),
+  description: new TranslatableMarkup('Use an SMTP server to send emails.'),
+)]
 class SmtpTransport extends TransportBase implements ContainerFactoryPluginInterface {
 
   /**

@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Support module for Symfony Mailer Lite tests.
+ */
+
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\symfony_mailer_lite_test\Hook\SymfonyMailerLiteTestHooks;
+
+/**
+ * Implements hook_mail().
+ */
+#[LegacyHook]
+function symfony_mailer_lite_test_mail($key, &$message, $params) {
+  \Drupal::service(SymfonyMailerLiteTestHooks::class)->mail($key, $message, $params);
+}

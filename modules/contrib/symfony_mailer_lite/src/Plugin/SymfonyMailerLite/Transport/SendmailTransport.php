@@ -4,16 +4,17 @@ namespace Drupal\symfony_mailer_lite\Plugin\SymfonyMailerLite\Transport;
 
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Site\Settings;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\symfony_mailer_lite\Attribute\SymfonyMailerLiteTransport;
 
 /**
- * Defines the native Mail Transport plug-in.
- *
- * @SymfonyMailerLiteTransport(
- *   id = "sendmail",
- *   label = @Translation("Sendmail"),
- *   description = @Translation("Use the local sendmail binary to send emails."),
- * )
+ * Defines the sendmail Mail Transport plug-in.
  */
+#[SymfonyMailerLiteTransport(
+  id: 'sendmail',
+  label: new TranslatableMarkup('Sendmail'),
+  description: new TranslatableMarkup('Use the local sendmail binary to send emails.'),
+)]
 class SendmailTransport extends TransportBase {
 
   /**

@@ -5,6 +5,7 @@
  * Primary module hooks for Drupal Symfony Mailer Lite module.
  */
 
+use Drupal\Core\Template\Attribute;
 
 /**
  * Implements hook_theme().
@@ -17,6 +18,7 @@ function symfony_mailer_lite_theme($existing, $type, $theme, $path) {
         'is_html' => FALSE,
       ],
       'mail theme' => TRUE,
+      'initial preprocess' => 'template_preprocess_symfony_mailer_lite_email',
     ],
   ];
 }

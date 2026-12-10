@@ -1,0 +1,5 @@
+
+services:
+  Drupal\symfony_mailer_lite_test\Hook\SymfonyMailerLiteTestHooks:
+    class: Drupal\symfony_mailer_lite_test\Hook\SymfonyMailerLiteTestHooks
+    autowire: true

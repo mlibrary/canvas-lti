@@ -1,0 +1,11 @@
+name: 'Symfony Mailer Lite test'
+description: 'Support module for Symfony Mailer Lite tests.'
+type: module
+package: Testing
+dependencies:
+  - symfony_mailer_lite:symfony_mailer_lite
+
+# Information added by Drupal.org packaging script on 2026-12-01
+version: '2.0.5'
+project: 'symfony_mailer_lite'
+datestamp: 1796132747

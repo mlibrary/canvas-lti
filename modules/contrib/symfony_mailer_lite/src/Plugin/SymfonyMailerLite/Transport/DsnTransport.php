@@ -3,18 +3,18 @@
 namespace Drupal\symfony_mailer_lite\Plugin\SymfonyMailerLite\Transport;
 
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Site\Settings;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\symfony_mailer_lite\Attribute\SymfonyMailerLiteTransport;
 use Symfony\Component\Mailer\Transport;
 
 /**
  * Defines the native Mail Transport plug-in.
- *
- * @SymfonyMailerLiteTransport(
- *   id = "dsn",
- *   label = @Translation("DSN"),
- *   description = @Translation("The DSN transport is a generic fallback and should only be used if there is no specific implementation available."),
- * )
  */
+#[SymfonyMailerLiteTransport(
+  id: 'dsn',
+  label: new TranslatableMarkup('DSN'),
+  description: new TranslatableMarkup('The DSN transport is a generic fallback and should only be used if there is no specific implementation available.'),
+)]
 class DsnTransport extends TransportBase {
 
   const DOCS_URL = 'https://symfony.com/doc/current/mailer.html#transport-setup';

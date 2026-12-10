@@ -58,7 +58,7 @@ abstract class GeneratorTest extends TestCase {
    *   stream.
    */
   protected function execute(Command $command, array $user_input): int {
-    $this->createApplication()->addCommand($command);
+    $this->createApplication()->add($command);
 
     $command_tester = new CommandTester($command);
     $result = $command_tester

@@ -3,8 +3,10 @@
 namespace Drupal\symfony_mailer_lite\Entity;
 
 use Drupal\Core\Config\Entity\ConfigEntityBase;
+use Drupal\Core\Entity\Attribute\ConfigEntityType;
 use Drupal\Core\Entity\EntityWithPluginCollectionInterface;
 use Drupal\Core\Plugin\DefaultSingleLazyPluginCollection;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\symfony_mailer_lite\TransportInterface;
 
 /**
@@ -41,6 +43,36 @@ use Drupal\symfony_mailer_lite\TransportInterface;
  *   }
  * )
  */
+#[ConfigEntityType(
+  id: "symfony_mailer_lite_transport",
+  label: new TranslatableMarkup("Drupal Symfony Mailer Lite Transport"),
+  entity_keys: [
+    "id" => "id",
+    "label" => "label",
+  ],
+  handlers: [
+    "list_builder" => "Drupal\symfony_mailer_lite\TransportListBuilder",
+    "form" => [
+      "edit" => "Drupal\symfony_mailer_lite\Form\TransportForm",
+      "add" => "Drupal\symfony_mailer_lite\Form\TransportAddForm",
+      "delete" => "Drupal\Core\Entity\EntityDeleteForm",
+    ],
+    "access" => "Drupal\symfony_mailer_lite\TransportAccessControlHandler",
+  ],
+  links: [
+    "edit-form" => "/admin/config/system/symfony-mailer-lite/transport/{symfony_mailer_lite_transport}",
+    "delete-form" => "/admin/config/system/symfony-mailer-lite/transport/{symfony_mailer_lite_transport}/delete",
+    "set-default" => "/admin/config/system/symfony-mailer-lite/transport/{symfony_mailer_lite_transport}/set-default",
+    "collection" => "/admin/config/system/symfony-mailer-lite/transport",
+  ],
+  admin_permission: "administer symfony_mailer_lite configuration",
+  config_export: [
+    "id",
+    "label",
+    "plugin",
+    "configuration",
+  ]
+)]
 class Transport extends ConfigEntityBase implements TransportInterface, EntityWithPluginCollectionInterface {
 
   /**

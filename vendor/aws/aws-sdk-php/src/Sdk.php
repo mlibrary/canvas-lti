@@ -36,6 +36,8 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionAmplify(array $args = [])
  * @method \Aws\AmplifyBackend\AmplifyBackendClient createAmplifyBackend(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionAmplifyBackend(array $args = [])
+ * @method \Aws\AmplifyGen3\AmplifyGen3Client createAmplifyGen3(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionAmplifyGen3(array $args = [])
  * @method \Aws\AmplifyUIBuilder\AmplifyUIBuilderClient createAmplifyUIBuilder(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionAmplifyUIBuilder(array $args = [])
  * @method \Aws\ApiGateway\ApiGatewayClient createApiGateway(array $args = [])
@@ -80,6 +82,8 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionAppstream(array $args = [])
  * @method \Aws\Artifact\ArtifactClient createArtifact(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionArtifact(array $args = [])
+ * @method \Aws\Assurance\AssuranceClient createAssurance(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionAssurance(array $args = [])
  * @method \Aws\Athena\AthenaClient createAthena(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionAthena(array $args = [])
  * @method \Aws\AuditManager\AuditManagerClient createAuditManager(array $args = [])
@@ -246,6 +250,8 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionConnectScheduling(array $args = [])
  * @method \Aws\ConnectWisdomService\ConnectWisdomServiceClient createConnectWisdomService(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionConnectWisdomService(array $args = [])
+ * @method \Aws\Context\ContextClient createContext(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionContext(array $args = [])
  * @method \Aws\Continuum\ContinuumClient createContinuum(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionContinuum(array $args = [])
  * @method \Aws\ControlCatalog\ControlCatalogClient createControlCatalog(array $args = [])
@@ -624,6 +630,8 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionPI(array $args = [])
  * @method \Aws\PartnerCentralAccount\PartnerCentralAccountClient createPartnerCentralAccount(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionPartnerCentralAccount(array $args = [])
+ * @method \Aws\PartnerCentralAnalytics\PartnerCentralAnalyticsClient createPartnerCentralAnalytics(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionPartnerCentralAnalytics(array $args = [])
  * @method \Aws\PartnerCentralBenefits\PartnerCentralBenefitsClient createPartnerCentralBenefits(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionPartnerCentralBenefits(array $args = [])
  * @method \Aws\PartnerCentralChannel\PartnerCentralChannelClient createPartnerCentralChannel(array $args = [])
@@ -824,6 +832,8 @@ namespace Aws;
  * @method \Aws\MultiRegionClient createMultiRegionSsm(array $args = [])
  * @method \Aws\SsmSap\SsmSapClient createSsmSap(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionSsmSap(array $args = [])
+ * @method \Aws\Startups\StartupsClient createStartups(array $args = [])
+ * @method \Aws\MultiRegionClient createMultiRegionStartups(array $args = [])
  * @method \Aws\StorageGateway\StorageGatewayClient createStorageGateway(array $args = [])
  * @method \Aws\MultiRegionClient createMultiRegionStorageGateway(array $args = [])
  * @method \Aws\Sts\StsClient createSts(array $args = [])
@@ -909,7 +919,7 @@ namespace Aws;
  */
 class Sdk
 {
-    const VERSION = '3.409.1';
+    const VERSION = '3.413.1';
 
     /** @var array Arguments for creating clients */
     private $args;

@@ -3,16 +3,17 @@
 namespace Drupal\symfony_mailer_lite\Plugin\SymfonyMailerLite\Transport;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\symfony_mailer_lite\Attribute\SymfonyMailerLiteTransport;
 
 /**
  * Defines the null Mail Transport plug-in.
- *
- * @SymfonyMailerLiteTransport(
- *   id = "null",
- *   label = @Translation("Null"),
- *   description = @Translation("Disable delivery of messages."),
- * )
  */
+#[SymfonyMailerLiteTransport(
+  id: 'null',
+  label: new TranslatableMarkup('Null'),
+  description: new TranslatableMarkup('Disable delivery of messages.'),
+)]
 class NullTransport extends TransportBase {
 
   /**

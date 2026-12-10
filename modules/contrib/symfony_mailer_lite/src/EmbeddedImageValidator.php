@@ -2,6 +2,7 @@
 
 namespace Drupal\symfony_mailer_lite;
 
+use Symfony\Component\Mime\MimeTypeGuesserInterface;
 use Drupal\Core\File\FileSystemInterface;
 use Symfony\Component\Filesystem\Path;
 
@@ -53,7 +54,7 @@ class EmbeddedImageValidator implements EmbeddedImageValidatorInterface {
     }
 
     // Confirm the image file is actually an image.
-    if ($this->mimeTypeGuesser instanceof \Symfony\Component\Mime\MimeTypeGuesserInterface) {
+    if ($this->mimeTypeGuesser instanceof MimeTypeGuesserInterface) {
       $filemime = $this->mimeTypeGuesser->guessMimeType($image_file_realpath);
     }
     else {
